@@ -370,11 +370,13 @@ The hash is SHA-256 (`sha2 0.11` is already used by five workspace crates; items
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
 | equal                          | normal                                                                                                                                               |
 | lower                          | upgrade in memory, then merge; the next commit this device writes carries the new revision                                                           |
-| higher, or payload undecodable | the item is blocked with `SchemaTooNew`: not applied locally, not overwritten remotely, shown in status as "update this device". Other items proceed |
+| higher                         | the item is blocked with `SchemaTooNew`: not applied locally or overwritten remotely under any conflict policy. Other items proceed |
+| payload undecodable            | the item is blocked as unavailable; it is neither applied nor overwritten |
 
 An older build must not erase what a newer build wrote:
 
 - A top-level key absent from this build's scope table is **pass-through**: the merge copies the remote value and never treats its absence in the local projection as a deletion.
+- Compare differing documents per unit even when one entire projection equals the base hash. A whole-document hash cannot distinguish an intentional edit from a field this build does not project. A difference consisting solely of pass-through fields does not require another apply or commit.
 - A profile item is compared after normalizing both sides through this build's typed codec. If the normalized base equals the normalized local item, the item is unchanged and the raw remote value is emitted, including fields this build does not know.
 
 ### 3.6 Later items
