@@ -7,7 +7,6 @@ import { DetailRow, DetailSection } from './detail-section'
 import { AutoUpdateSwitch, ProxySwitch } from './subscription-switches'
 import SubscriptionUrlEditor from './subscription-url-editor'
 import UpdateIntervalEditor from './update-interval-editor'
-import UserAgentEditor from './user-agent-editor'
 
 /** The source of a remote profile and how it is refreshed. */
 export default function SubscriptionSection({
@@ -33,13 +32,6 @@ export default function SubscriptionSection({
           value={remote.url}
         />
       </SubscriptionUrlEditor>
-
-      <UserAgentEditor profile={profile} asChild>
-        <DetailRow
-          label={m.profile_user_agent_label()}
-          value={option.user_agent || m.profile_detail_user_agent_default()}
-        />
-      </UserAgentEditor>
 
       <AutoUpdateSwitch
         profile={profile}

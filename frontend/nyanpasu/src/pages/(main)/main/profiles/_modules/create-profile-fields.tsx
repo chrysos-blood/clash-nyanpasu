@@ -101,18 +101,6 @@ export const RemoteFields = () => {
 
       <Controller
         control={control}
-        name="option.user_agent"
-        render={({ field }) => (
-          <Input
-            variant="outlined"
-            label={m.profile_form_option_user_agent_label()}
-            {...field}
-          />
-        )}
-      />
-
-      <Controller
-        control={control}
         name="option.update_interval"
         render={({ field, fieldState }) => (
           <div className="space-y-2">

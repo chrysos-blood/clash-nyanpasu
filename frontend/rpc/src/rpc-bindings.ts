@@ -2363,6 +2363,18 @@ export type HotkeyParseError =
     }
 
 /**
+ *  Why a subscription response refused this device. `x-hwid-active` is not a
+ *  refusal: it only means the panel's device limit is enabled.
+ */
+export type HwidRejection =
+  /**  `x-hwid-not-supported: true`. */
+  | 'not_supported'
+  /**  `x-hwid-max-devices-reached: true`. */
+  | 'device_limit_reached'
+  /**  `x-hwid-limit: true` without a more specific refusal. */
+  | 'limit'
+
+/**
  *  UI language of the application.
  *
  *  The serialized form is the canonical i18n key shared by every layer that
@@ -5379,12 +5391,6 @@ export type StorageValueChangedEvent = {
  *  A failure to download a subscription. The URL is not repeated here: the
  *  caller that knows it names it.
  */
-/**
- * Why a subscription response refused this device. `x-hwid-active` is not a
- * refusal: it only means the panel's device limit is enabled.
- */
-export type HwidRejection = 'not_supported' | 'device_limit_reached' | 'limit'
-
 export type SubscriptionFetchError =
   | { kind: 'build_http_client' }
   | { kind: 'request_subscription' }

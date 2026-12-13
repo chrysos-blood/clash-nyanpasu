@@ -115,52 +115,6 @@ const switchOf = (view: View, label: string) =>
 
 const patchOf = (call: RpcCall) => (call.params as { patch: unknown }).patch
 
-test('the user agent is saved on its own from its dialog', async ({
-  onTestFinished,
-}) => {
-  const calls: RpcCall[] = []
-  installRpcMock(calls)
-  const view = await mount(
-    <SubscriptionSection profile={profileWith()} />,
-    onTestFinished,
-  )
-
-  await row(view, m.profile_user_agent_label()).click()
-  const input = view.getByRole('textbox')
-  await input.fill('Custom/1.0')
-  await view.getByRole('button', { name: m.common_save() }).click()
-
-  await expect.poll(() => calls.length).toBe(1)
-  expect(calls[0]).toEqual({
-    method: 'patch_remote_profile_options',
-    params: {
-      uid: 'profile-1',
-      patch: { ...unchanged, user_agent: 'Custom/1.0' },
-    },
-  })
-  // No success toast; the dialog just closes.
-  expect(notifications.message).not.toHaveBeenCalled()
-  await expect.poll(() => view.getByRole('textbox').elements()).toHaveLength(0)
-})
-
-test('an empty user agent clears the override', async ({ onTestFinished }) => {
-  const calls: RpcCall[] = []
-  installRpcMock(calls)
-  const view = await mount(
-    <SubscriptionSection profile={profileWith({ user_agent: 'Existing/2' })} />,
-    onTestFinished,
-  )
-
-  await row(view, m.profile_user_agent_label()).click()
-  const input = view.getByRole('textbox')
-  await expect.element(input).toHaveValue('Existing/2')
-  await input.clear()
-  await view.getByRole('button', { name: m.common_save() }).click()
-
-  await expect.poll(() => calls.length).toBe(1)
-  expect(patchOf(calls[0])).toEqual({ ...unchanged, user_agent: null })
-})
-
 test('the update interval is saved on its own from its dialog', async ({
   onTestFinished,
 }) => {

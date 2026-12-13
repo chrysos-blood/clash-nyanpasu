@@ -32,7 +32,6 @@ export const formSchema = z
     desc: z.string(),
     url: z.string(),
     option: z.object({
-      user_agent: z.string(),
       with_proxy: z.boolean(),
       self_proxy: z.boolean(),
       update_interval: z
@@ -92,7 +91,6 @@ export const getDefaultValues = (
   desc: '',
   url: '',
   option: {
-    user_agent: '',
     with_proxy: false,
     self_proxy: false,
     update_interval: null,

@@ -98,7 +98,7 @@ export default function CreateProfileModal({
       // subscription.
       name: values.name.trim() || null,
       option: {
-        user_agent: values.option.user_agent || null,
+        user_agent: null,
         with_proxy: values.option.with_proxy,
         self_proxy: values.option.self_proxy,
         update_interval_minutes: values.option.update_interval,
